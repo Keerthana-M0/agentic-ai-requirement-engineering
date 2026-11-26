@@ -7,8 +7,9 @@ requires an Agentic-AI application with **at least two agents** that:
 2. Identify a suitable SDLC model for that specification.
 
 This project implements **three agents** plus an orchestrator, and grounds them
-in a domain knowledge base (currently **Banking**) using **Retrieval-Augmented
-Generation (RAG)**. It is a generic pipeline: it is not tied to any one scenario.
+in domain knowledge bases (currently **Banking** and **Online Payments**) using
+**Retrieval-Augmented Generation (RAG)**. It is a generic pipeline: it is not
+tied to any one scenario.
 
 ## How it works
 
@@ -18,7 +19,7 @@ User scenario (plain English)
         ▼
 ┌─────────────────────────┐
 │  RAG retrieval           │  -> embeds the scenario, finds the top-5 most
-│  (rag.py)                │     similar chunks in the banking knowledge base
+│  (rag.py)                │     similar chunks in the selected knowledge base
 └───────────┬─────────────┘
             │ retrieved regulations / standards
             ▼
@@ -48,7 +49,7 @@ RAD, Incremental/Iterative, Spiral, Agile.
 
 ### RAG (domain knowledge)
 
-1. `knowledge_base/banking.md` is split into paragraph-level chunks, each
+1. The selected file in `knowledge_base/` is split into paragraph-level chunks, each
    tagged with its `##` section (e.g. "Lending and Credit Regulations").
 2. Every chunk is embedded **once** with Gemini's embedding model
    (`gemini-embedding-001`) and stored in a local numpy index
@@ -85,9 +86,9 @@ external vector database are needed.
    python -m streamlit run app.py --server.address 127.0.0.1 --server.port 3000
    ```
 
-4. In the sidebar, choose **Banking** under *Domain Knowledge (RAG)* and click
-   **Build index** (needed once; click **Rebuild index** after editing the
-   knowledge-base file).
+4. In the sidebar, choose **Banking** or **Online Payments** under *Domain
+   Knowledge (RAG)* and click **Build index** (needed once per domain; click
+   **Rebuild index** after editing its knowledge-base file).
 
 ### Command-line alternative (no UI)
 
@@ -97,9 +98,11 @@ $env:GEMINI_API_KEY="your-key"
 
 # one-time: build the index
 python run_cli.py --domain banking --build-index ""
+python run_cli.py --domain online_payments --build-index ""
 
 # run the pipeline with RAG
 python run_cli.py --domain banking "A digital bank wants a loan origination module that..."
+python run_cli.py --domain online_payments "An online store needs a secure checkout and refund workflow..."
 
 # run without RAG
 python run_cli.py "A digital bank wants a loan origination module that..."
@@ -135,11 +138,14 @@ python -c "import os,requests; r=requests.get('https://generativelanguage.google
 | `app.py` | Streamlit UI (input → clarification → results, RAG panel) |
 | `run_cli.py` | Command-line version, also used to build the index |
 | `knowledge_base/banking.md` | Banking domain knowledge (lending, KYC/AML, PCI-DSS, security, core banking, risk, digital banking) |
+| `knowledge_base/online_payments.md` | Online payment domain knowledge (payment lifecycle, provider integrations, PCI DSS, fraud, refunds, settlement, and reliability) |
 | `requirements.txt` | Python dependencies (`streamlit`, `requests`, `numpy`) |
 
 Add more domains by dropping a markdown file with `## Section` headings into
 `knowledge_base/` (e.g. `healthcare.md`). It appears in the Domain dropdown
-automatically; click **Build index** once for it.
+automatically; click **Build index** once for it. Domain names with underscores
+or hyphens are displayed as readable labels (for example, `online_payments`
+appears as **Online Payments**).
 
 ## Limitations
 

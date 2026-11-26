@@ -50,7 +50,11 @@ with st.sidebar:
     st.header("🗂️ Domain Knowledge (RAG)")
 
     available_domains = LocalVectorStore.list_domains()
-    domain_options = ["None (general purpose)"] + [d.title() for d in available_domains]
+    domain_labels = {
+        d.replace("_", " ").replace("-", " ").title(): d
+        for d in available_domains
+    }
+    domain_options = ["None (general purpose)"] + list(domain_labels)
     selected_domain_label = st.selectbox(
         "Domain",
         domain_options,
@@ -60,7 +64,7 @@ with st.sidebar:
     selected_domain = (
         None
         if selected_domain_label == "None (general purpose)"
-        else selected_domain_label.lower()
+        else domain_labels[selected_domain_label]
     )
 
     if selected_domain:
