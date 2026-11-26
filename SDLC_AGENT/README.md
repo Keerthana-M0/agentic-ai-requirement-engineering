@@ -23,19 +23,19 @@ User scenario (plain English)
             │ retrieved regulations / standards
             ▼
 ┌─────────────────────────┐
-│  Agent 0                 │  -> judges if the scenario has enough detail
+│  Agent 1                 │  -> judges if the scenario has enough detail
 │  Clarification Agent     │  -> if not: asks up to 4 targeted questions
 └───────────┬─────────────┘     (user answers, or skips and Agent 1 assumes)
             │ scenario (+ Q&A)
             ▼
 ┌─────────────────────────┐
-│  Agent 1                 │  -> functional requirements
+│  Agent 2                 │  -> functional requirements
 │  Requirements Agent      │  -> non-functional requirements
 └───────────┬─────────────┘  -> assumptions
             │ structured JSON
             ▼
 ┌─────────────────────────┐
-│  Agent 2                 │  -> fit score (0-100) for 8 SDLC models
+│  Agent 3                 │  -> fit score (0-100) for 8 SDLC models
 │  SDLC Selection Agent    │  -> recommended model + justification
 └─────────────────────────┘  -> project-specific workflow sketch
 ```
@@ -43,7 +43,7 @@ User scenario (plain English)
 An `Orchestrator` class coordinates the agents. Each agent has its own system
 prompt (its role) and its own responsibility.
 
-**Agent 2 chooses from:** Waterfall, Iterative Waterfall, V-Shaped, Prototype,
+**Agent 3 chooses from:** Waterfall, Iterative Waterfall, V-Shaped, Prototype,
 RAD, Incremental/Iterative, Spiral, Agile.
 
 ### RAG (domain knowledge)
