@@ -270,9 +270,6 @@ The domain selector discovers Markdown/text files and domain folders in the know
 - Evaluate requirement quality and compare outputs with and without RAG.
 - Extend the pipeline with additional agents for classification, risk, compliance, security, validation, and documentation.
 
-## 👩‍💻 Contributors
-
-Developed as a CS305 Agentic AI course project.
 
 ## 📄 License
 
